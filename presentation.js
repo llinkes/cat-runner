@@ -176,7 +176,7 @@
   var gdScore = document.getElementById('gdScore');
   var gdToast = document.getElementById('gdToast');
 
-  var runFrames = ['assets/cat_tabby_0.png', 'assets/cat_tabby_1.png'];
+  var runFrames = ['assets/ginger_run_1.png', 'assets/ginger_run_2.png'];
   var runTick = 0;
   var runTimer = null;
   var scoreTimer = null;
@@ -213,7 +213,7 @@
     if (!demo || jumping) return;
     jumping = true;
     gdCat.classList.add('jumping');
-    gdCatImg.src = 'assets/cat_tabby_2.png';
+    gdCatImg.src = 'assets/ginger_jump.png';
 
     if (!firstJumpShown) {
       firstJumpShown = true;
@@ -235,7 +235,7 @@
     if (!demo || jumping || ducking) return;
     ducking = true;
     gdCat.classList.add('ducking');
-    gdCatImg.src = 'assets/cat_tabby_3.png';
+    gdCatImg.src = 'assets/ginger_sit.png';
     setTimeout(function () {
       gdCat.classList.remove('ducking');
       ducking = false;
