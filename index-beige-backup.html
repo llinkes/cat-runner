@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Runner! — Презентация проекта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --beige:#fdf3e3;
+    --peach:#f9e0c8;
+    --cream:#fffaf2;
+    --brown:#4a2f23;
+    --brown-soft:#7a5a45;
+    --orange:#e8873a;
+    --orange-dark:#c96a22;
+    --pink:#e78fb3;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(74,47,35,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--beige);
+    color:var(--brown);
+    overflow:hidden;
+  }
+  /* ---------- каркас презентации ---------- */
+  .deck{position:relative;width:100vw;height:100vh}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:safe center;
+    padding:4.5vh 6vw 9vh;
+    overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateX(40px);
+    transition:opacity .45s ease,transform .45s ease,visibility .45s;
+    background:
+      radial-gradient(circle at 12% 15%,rgba(232,135,58,.10) 0 220px,transparent 221px),
+      radial-gradient(circle at 88% 85%,rgba(231,143,179,.12) 0 260px,transparent 261px),
+      var(--beige);
+  }
+  .slide.active{opacity:1;visibility:visible;transform:translateX(0)}
+  .slide.prev{transform:translateX(-40px)}
+
+  .pixel{font-family:"Pixelify Sans","Courier New",monospace}
+  h1{font-size:clamp(38px,6vw,84px);line-height:1.05;letter-spacing:1px}
+  h2{
+    font-size:clamp(26px,3.6vw,52px);
+    margin-bottom:.6em;color:var(--brown);
+    display:flex;align-items:center;gap:.4em;
+  }
+  h2 .heart{color:var(--pink);font-size:.8em}
+  .subtitle{font-size:clamp(15px,1.6vw,22px);color:var(--brown-soft)}
+  p,li{font-size:clamp(14px,1.45vw,20px);line-height:1.55}
+  ul{list-style:none}
+  li{margin:.42em 0;padding-left:1.5em;position:relative}
+  li::before{content:"♥";position:absolute;left:0;color:var(--orange);font-size:.85em;top:.15em}
+  b,strong{color:var(--orange-dark)}
+  .tag{
+    display:inline-block;background:var(--orange);color:#fff;
+    padding:.35em .9em;border-radius:6px;font-weight:600;
+    font-size:clamp(12px,1.2vw,16px);margin:.3em .3em 0 0;
+    box-shadow:0 4px 0 var(--orange-dark);
+  }
+  .card{
+    background:var(--card);border:3px solid var(--brown);border-radius:14px;
+    box-shadow:var(--shadow);padding:1.1em 1.3em;
+  }
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;align-items:center}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+  figure{margin:0}
+  figure img{
+    width:100%;max-height:46vh;object-fit:contain;
+    display:block;border:3px solid var(--brown);border-radius:12px;
+    box-shadow:var(--shadow);background:#fff;
+  }
+  figcaption{font-size:clamp(11px,1.1vw,15px);color:var(--brown-soft);margin-top:.5em;text-align:center}
+  .cols{columns:2;column-gap:2.4vw}
+  .cols li{break-inside:avoid}
+
+  /* ---------- декор ---------- */
+  .corner-cats{
+    position:absolute;bottom:2.5vh;right:2vw;display:flex;gap:14px;align-items:flex-end;
+    opacity:.95;pointer-events:none;
+  }
+  .corner-cats img{width:clamp(54px,7vw,96px);image-rendering:pixelated;filter:drop-shadow(0 6px 8px rgba(74,47,35,.25))}
+  .slide-num{
+    position:absolute;top:3vh;right:3vw;font-size:14px;color:var(--brown-soft);
+    background:#fff;border:2px solid var(--brown);border-radius:20px;padding:.25em .9em;
+  }
+  .tape{
+    position:absolute;top:0;left:8vw;width:110px;height:34px;
+    background:rgba(232,135,58,.35);transform:rotate(-3deg);border-radius:0 0 6px 6px;
+  }
+  /* плотные слайды с большим количеством текста */
+  .dense figure img{max-height:28vh}
+  .dense li{font-size:clamp(12px,2.15vh,15px);margin:.28em 0}
+  .dense h2{margin-bottom:.3em}
+  .dense figcaption{font-size:clamp(10px,1.9vh,13px)}
+
+  /* ---------- титул ---------- */
+  .cover{align-items:center;text-align:center;justify-content:center}
+  .cover .logo-row{display:flex;align-items:center;gap:.35em;justify-content:center}
+  .cover .logo-heart{color:#5b1f1f;font-size:clamp(40px,6vw,80px)}
+  .cover .cats-strip{display:flex;gap:2vw;justify-content:center;margin-top:4vh;flex-wrap:wrap}
+  .cover .cats-strip img{width:clamp(70px,9vw,130px);image-rendering:pixelated;animation:bob 1.6s ease-in-out infinite}
+  .cover .cats-strip img:nth-child(2){animation-delay:.2s}
+  .cover .cats-strip img:nth-child(3){animation-delay:.4s}
+  .cover .cats-strip img:nth-child(4){animation-delay:.6s}
+  .cover .cats-strip img:nth-child(5){animation-delay:.8s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .cover .tags{margin-top:3.5vh}
+
+  /* ---------- команда ---------- */
+  .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
+  .role{background:#fff;border:3px solid var(--brown);border-radius:14px;padding:1.2em 1em;text-align:center;box-shadow:var(--shadow)}
+  .role .icon{font-size:clamp(28px,3vw,44px);margin-bottom:.4em}
+  .role h3{font-size:clamp(14px,1.5vw,19px);margin-bottom:.4em;color:var(--orange-dark)}
+  .role p{font-size:clamp(12px,1.15vw,15px);color:var(--brown-soft);line-height:1.45}
+
+  /* ---------- спрайты ---------- */
+  .sheet-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;margin-top:1vh}
+  .sheet-row figure img{background:#fff}
+  .asset-chips{display:flex;flex-wrap:wrap;gap:.6em;margin-top:1.2vh}
+  .chip{
+    background:#fff;border:2px dashed var(--brown);border-radius:10px;
+    padding:.5em .9em;font-size:clamp(12px,1.2vw,16px);
+  }
+  .chip b{font-family:"Pixelify Sans",monospace}
+  .tiny-sprites{display:flex;gap:1.6vw;align-items:flex-end;justify-content:center;margin-top:1.5vh}
+  .tiny-sprites img{image-rendering:pixelated;border:2px solid var(--brown);border-radius:8px;background:#fff;padding:6px}
+  .tiny-sprites .obstacle{width:clamp(44px,5vw,70px)}
+  .tiny-sprites .bird{width:clamp(58px,6.5vw,92px)}
+
+  /* ---------- слайд 8: анимация бега ---------- */
+  .runner-demo{
+    position:relative;height:clamp(90px,13vh,150px);margin-top:1.5vh;
+    border:3px solid var(--brown);border-radius:12px;overflow:hidden;
+    background:linear-gradient(#fff 0 72%,#f2ddc2 72% 100%);
+    box-shadow:var(--shadow);
+  }
+  .runner-demo .floor{
+    position:absolute;left:0;right:0;bottom:0;height:28%;
+    background:repeating-linear-gradient(90deg,#d8a06a 0 46px,#c98d58 46px 50px);
+    animation:floorMove .7s linear infinite;
+  }
+  @keyframes floorMove{from{background-position:0 0}to{background-position:-50px 0}}
+  .runner-demo .runner{
+    position:absolute;bottom:24%;left:8%;
+    width:clamp(66px,7vw,104px);aspect-ratio:256/310;
+    overflow:hidden;animation:hop .55s ease-in-out infinite;
+  }
+  .runner-demo .runner img{
+    position:absolute;top:0;left:0;height:100%;width:500%;
+    image-rendering:pixelated;object-fit:cover;object-position:left center;
+    animation:runFrames .4s steps(1) infinite;
+  }
+  @keyframes runFrames{0%{transform:translateX(0)}50%{transform:translateX(-20%)}100%{transform:translateX(0)}}
+  @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .runner-demo .box{
+    position:absolute;bottom:26%;width:clamp(34px,3.6vw,54px);
+    image-rendering:pixelated;animation:slide 2.6s linear infinite;
+  }
+  @keyframes slide{from{left:105%}to{left:-12%}}
+  .runner-demo .label{
+    position:absolute;top:8px;right:12px;font-size:12px;color:var(--brown-soft);
+    background:rgba(255,255,255,.85);padding:.2em .6em;border-radius:6px;
+    max-width:60%;text-align:right;
+  }
+
+  /* ---------- слайд 9 ---------- */
+  .sound-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4vw;align-items:center}
+  .sound-items{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw}
+  .sound-item{background:#fff;border:3px solid var(--brown);border-radius:12px;padding:1em;text-align:center;box-shadow:var(--shadow)}
+  .sound-item .icon{font-size:clamp(26px,3vw,40px)}
+  .sound-item h3{font-size:clamp(13px,1.4vw,17px);margin:.3em 0}
+  .sound-item p{font-size:clamp(11px,1.1vw,14px);color:var(--brown-soft)}
+
+  /* ---------- финал ---------- */
+  .finale{align-items:center;text-align:center}
+  .finale .memes{display:flex;gap:2vw;justify-content:center;margin-top:3vh;align-items:center}
+  .finale .memes img{
+    border:4px solid var(--brown);border-radius:14px;box-shadow:var(--shadow);
+    object-fit:cover;background:#fff;
+  }
+  .finale .m1{width:clamp(150px,17vw,260px);aspect-ratio:1}
+  .finale .m2{width:clamp(120px,13vw,200px);aspect-ratio:4/5}
+  .finale .m3{width:clamp(130px,15vw,230px);aspect-ratio:1}
+  .finale .meme-cap{font-size:clamp(11px,1.1vw,14px);color:var(--brown-soft);margin-top:.5em}
+
+  /* ---------- навигация ---------- */
+  .hud{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.7em 1.4em;background:rgba(74,47,35,.92);color:#fff;
+  }
+  .hud .hint{font-size:13px;opacity:.85}
+  .hud .dots{display:flex;gap:.5em}
+  .hud .dot{
+    width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);
+    cursor:pointer;border:none;transition:.2s;
+  }
+  .hud .dot.on{background:var(--orange);transform:scale(1.25)}
+  .nav-btns{display:flex;gap:.6em;align-items:center}
+  .nav-btns button{
+    font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+    background:var(--orange);color:#fff;border:none;border-radius:8px;
+    padding:.45em 1.1em;box-shadow:0 3px 0 var(--orange-dark);transition:.15s;
+  }
+  .nav-btns button:hover{filter:brightness(1.07)}
+  .nav-btns button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--orange-dark)}
+  .nav-btns .counter{font-family:"Pixelify Sans",monospace;font-size:16px;min-width:74px;text-align:center}
+  .progress{position:fixed;top:0;left:0;height:4px;background:var(--orange);z-index:60;transition:width .4s ease}
+
+  @media (max-height:640px){
+    h2{font-size:clamp(22px,4.5vh,34px);margin-bottom:.4em}
+    p,li{font-size:clamp(13px,2.6vh,17px);line-height:1.42}
+    li{margin:.3em 0}
+    figure img{max-height:40vh}
+    .cover .cats-strip{margin-top:2vh}
+    .runner-demo{height:clamp(80px,18vh,130px)}
+    .asset-chips{margin-top:.8vh}
+  }
+  @media (max-width:760px){
+    .grid-2,.sound-grid{grid-template-columns:1fr;gap:1.4vh}
+    .roles,.grid-3,.sheet-row{grid-template-columns:repeat(2,1fr)}
+    .cols{columns:1}
+    .slide{padding:4vh 5vw 10vh}
+    figure img{max-height:32vh;object-fit:contain;width:auto;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- ========== 1. ТИТУЛ ========== -->
+  <section class="slide cover active">
+    <div class="logo-row pixel">
+      <span class="logo-heart">♥</span>
+      <h1>Cat<br>Runner!</h1>
+    </div>
+    <p class="subtitle" style="margin-top:1.2vh">Пиксельная веб-игра про котика в духе легендарного Google Dino</p>
+    <div class="tags">
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+      <span class="tag">Figma</span><span class="tag">Пиксель-арт</span>
+    </div>
+    <div class="cats-strip">
+      <img src="assets/sheet_mimi.jpg" alt="Мими" style="width:clamp(90px,11vw,150px);object-fit:cover;object-position:left;border:3px solid var(--brown);border-radius:10px;height:clamp(50px,6vw,80px);animation:none">
+      <img src="assets/cat_sit_tabby.jpg" alt="Доджа">
+      <img src="assets/sheet_bars.jpg" alt="Барс" style="width:clamp(90px,11vw,150px);object-fit:cover;object-position:left;border:3px solid var(--brown);border-radius:10px;height:clamp(50px,6vw,80px);animation:none">
+      <img src="assets/yarn.jpg" alt="Клубок">
+      <img src="assets/cat_sit_white.jpg" alt="Мими">
+    </div>
+    <span class="tape"></span>
+    <span class="slide-num pixel">1 / 10</span>
+  </section>
+
+  <!-- ========== 2. ИДЕЯ ========== -->
+  <section class="slide">
+    <h2 class="pixel"><span class="heart">♥</span> Идея проекта</h2>
+    <div class="grid-2">
+      <div>
+        <ul>
+          <li><b>Вдохновение:</b> культовый «динозаврик» из Google Chrome — бесконечный раннер, знакомый каждому.</li>
+          <li><b>Своя подача:</b> вместо динозаврика — милый пиксельный котик, а вместо кактусов — коробки, клубки и птицы.</li>
+          <li><b>Атмосфера:</b> тёплые пастельные тона и пиксельный стиль создают уютное «домашнее» настроение.</li>
+          <li><b>Цель:</b> реанимировать ностальгию и сделать игру, в которую хочется возвращаться за новым рекордом.</li>
+        </ul>
+        <div class="asset-chips">
+          <span class="chip"> endless runner</span>
+          <span class="chip">выбор персонажа</span>
+          <span class="chip">8 достижений</span>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/scr_game_start.jpg" alt="Стартовый экран игры Cat Runner">
+        <figcaption>Стартовый экран игры — всё начинается с кнопки «ИГРАТЬ»</figcaption>
+      </figure>
+    </div>
+    <span class="slide-num pixel">2 / 10</span>
+  </section>
+
+  <!-- ========== 3. КОМАНДА ========== -->
+  <section class="slide">
+    <h2 class="pixel"><span class="heart">♥</span> Команда и роли</h2>
+    <div class="roles">
+      <div class="role">
+        <div class="icon">🎮</div>
+        <h3>Ядро игры</h3>
+        <p>Игровой цикл, физика, прыжки, генерация препятствий и столкновения</p>
+      </div>
+      <div class="role">
+        <div class="icon">🎨</div>
+        <h3>Веб-дизайн и UI</h3>
+        <p>Макеты в Figma, спрайты котов, вёрстка интерфейса на HTML и CSS</p>
+      </div>
+      <div class="role">
+        <div class="icon">🏅</div>
+        <h3>Система достижений</h3>
+        <p>Модуль GameStats: отслеживание прыжков, очков и рекордов игрока</p>
+      </div>
+      <div class="role">
+        <div class="icon">🎵</div>
+        <h3>Саунд-дизайн</h3>
+        <p><b>Арабханова Алина</b> — фоновая музыка, звуковые эффекты и оформление презентации</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:2.5vh">
+      <p><b>Принцип работы:</b> каждый модуль отвечает за свою часть, но все связаны между собой — ядро игры отправляет сигналы системе достижений при каждом действии игрока: прыжок, приседание, столкновение.</p>
+    </div>
+    <span class="slide-num pixel">3 / 10</span>
+  </section>
+
+  <!-- ========== 4. ИГРОВОЙ ПРОЦЕСС ========== -->
+  <section class="slide">
+    <h2 class="pixel"><span class="heart">♥</span> Игровой процесс</h2>
+    <div class="grid-2">
+      <figure>
+        <img src="assets/scr_game_select.jpg" alt="Экран выбора персонажа">
+        <figcaption>Выбор персонажа: Мими, Тигр, Барс, Доджа и Чёрт</figcaption>
+      </figure>
+      <div>
+        <ul>
+          <li><b>Управление:</b> пробел или ↑ — прыжок, ↓ — приседание.</li>
+          <li><b>Цель:</b> как можно дальше пробежать, собирая очки и сталкиваясь с препятствиями.</li>
+          <li><b>Рекорд:</b> лучший результат сохраняется и отображается на главном экране.</li>
+          <li><b>Достижения:</b> 8 карточек-наград открываются за прыжки, очки и число сыгранных партий.</li>
+          <li><b>Персонажи:</b> 5 котиков на выбор — у каждого свой спрайт-лист.</li>
+        </ul>
+      </div>
+    </div>
+    <span class="slide-num pixel">4 / 10</span>
+  </section>
+
+  <!-- ========== 5. ПЕРСОНАЖИ ========== -->
+  <section class="slide">
+    <h2 class="pixel"><span class="heart">♥</span> Персонажи</h2>
+    <p class="subtitle" style="margin-bottom:1.5vh">Для каждого котика нарисован полный спрайт-лист: бег (2 кадра), прыжок, приседание и ожидание</p>
+    <div class="sheet-row">
+      <figure>
+        <img src="assets/sheet_mimi.jpg" alt="Спрайт-лист Мими">
+        <figcaption><b>Мими</b> — белая кошечка с розовым бантиком</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/sheet_tabby.jpg" alt="Спрайт-лист Доджи">
+        <figcaption><b>Доджа</b> — полосатый рыжий кот</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/sheet_bars.jpg" alt="Спрайт-лист Барса">
+        <figcaption><b>Барс</b> — снежный барс</figcaption>
+      </figure>
+    </div>
+    <div class="asset-chips" style="justify-content:center;margin-top:2vh">
+      <span class="chip">Тигр</span>
+      <span class="chip">Чёрт</span>
+      <span class="chip">анимация: бег → прыжок → присед → смерть</span>
+    </div>
+    <span class="slide-num pixel">5 / 10</span>
+  </section>
+
+  <!-- ========== 6. АССЕТЫ ========== -->
+  <section class="slide">
+    <h2 class="pixel"><span class="heart">♥</span> Спрайты и ассеты</h2>
+    <div class="grid-2">
+      <div>
+        <ul>
+          <li>Все изображения нарисованы вручную в редакторе <b>Pixilart</b> в пиксельном стиле.</li>
+          <li>Спрайты котов — покадровые анимации для состояний бега, прыжка и приседания.</li>
+          <li>Препятствия и фон подобраны по размеру, чтобы хитбоксы совпадали с графикой.</li>
+        </ul>
+        <div class="asset-chips">
+          <span class="chip"><b>cat_duck.png</b> — приседание, 64×32 px</span>
+          <span class="chip"><b>obstacle_1/2.png</b> — препятствия, 40×40 / 50×50 px</span>
+          <span class="chip"><b>bird.png</b> — летающее препятствие, 48×36 px</span>
+        </div>
+        <div class="tiny-sprites">
+          <img class="obstacle" src="assets/obstacle_box.jpg" alt="Коробка">
+          <img class="bird" src="assets/bird.jpg" alt="Птица">
+          <img class="obstacle" src="assets/yarn.jpg" alt="Клубок">
+        </div>
+      </div>
+      <figure>
+        <img src="assets/scr_pixilart.jpg" alt="Процесс рисования котика в Pixilart">
+        <figcaption>Процесс создания котиков: кадры бега и прыжка прямо в редакторе</figcaption>
+      </figure>
+    </div>
+    <span class="slide-num pixel">6 / 10</span>
+  </section>
+
+  <!-- ========== 7. ВЕБ-ДИЗАЙН И UI ========== -->
+  <section class="slide dense">
+    <h2 class="pixel"><span class="heart">♥</span> Веб-дизайн и UI</h2>
+    <div class="grid-2">
+      <figure>
+        <img src="assets/scr_figma.jpg" alt="Макет в Figma">
+        <figcaption>Макет игрового экрана и доски достижений в Figma</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scr_game_start.jpg" alt="Готовая игра в браузере">
+        <figcaption>Готовая игра в браузере — точное повторение макета</figcaption>
+      </figure>
+    </div>
+    <div class="cols" style="margin-top:2vh">
+      <ul>
+        <li><b>Визуальная база:</b> пиксельный стиль оригинального Google Dino для узнаваемости и ностальгии.</li>
+        <li><b>Цветовая палитра:</b> тёплые пастельные оттенки — бежевый, персиковый, коричневый — атмосфера уюта и домашнего тепла.</li>
+        <li><b>Типографика:</b> пиксельный шрифт заголовков поддерживает ретро-стилистику, а текст интерфейса остаётся читаемым.</li>
+      </ul>
+      <ul>
+        <li><b>Инструментарий:</b> весь дизайн интерфейса спроектирован в приложении <b>Figma</b>.</li>
+        <li><b>Состояния экранов:</b> стартовый экран с кнопкой «ИГРАТЬ», игровое поле, сетка доски достижений (открытые и закрытые карточки).</li>
+        <li><b>Реализация:</b> все элементы свёрстаны на HTML и CSS, в точности повторяя макет из Figma.</li>
+      </ul>
+    </div>
+    <span class="slide-num pixel">7 / 10</span>
+  </section>
+
+  <!-- ========== 8. ЯДРО ИГРЫ ========== -->
+  <section class="slide">
+    <h2 class="pixel"><span class="heart">♥</span> Программирование ядра игры</h2>
+    <div class="runner-demo">
+      <span class="label">Игровой цикл в действии: котик бежит, фон движется, препятствие приближается</span>
+      <span class="runner"><img src="assets/sheet_tabby.jpg" alt="Бегущий котик"></span>
+      <img class="box" src="assets/obstacle_box.jpg" alt="Коробка">
+      <div class="floor"></div>
+    </div>
+    <div class="cols" style="margin-top:2vh">
+      <ul>
+        <li><b>Игровой цикл:</b> бесконечный цикл на requestAnimationFrame — плавность картинки (FPS) и равномерное движение объектов.</li>
+        <li><b>Физика и гравитация:</b> сила притяжения для плавных взлёта и приземления, логика приседания с изменением хитбокса.</li>
+        <li><b>Генерация препятствий:</b> случайный спавн коробок, клубков и птиц с настройкой таймингов — без непроходимых ситуаций.</li>
+      </ul>
+      <ul>
+        <li><b>Коллизии:</b> математика пересечения прямоугольников котика и препятствий — касание фиксирует проигрыш.</li>
+        <li><b>Динамическое ускорение:</b> скорость фона и препятствий плавно растёт с очками — игра становится сложнее.</li>
+        <li><b>Связь с системой достижений:</b> ядро отправляет сигналы (GameStats.onJump(), GameStats.onGameOver()), чтобы модуль наград разблокировал карточки.</li>
+      </ul>
+    </div>
+    <span class="slide-num pixel">8 / 10</span>
+  </section>
+
+  <!-- ========== 9. САУНД-ДИЗАЙН ========== -->
+  <section class="slide">
+    <h2 class="pixel"><span class="heart">♥</span> Саунд-дизайн и оформление</h2>
+    <div class="sound-grid">
+      <div>
+        <div class="card">
+          <p><b>Арабханова Алина</b> отвечает за саунд-дизайн игры:</p>
+          <ul style="margin-top:.6em">
+            <li>подбор <b>фоновой музыки</b>, задающей настроение забега;</li>
+            <li><b>звуковых эффектов</b> — прыжок, столкновение, получение награды;</li>
+            <li>корректной <b>интеграции звуков в код</b> игры.</li>
+          </ul>
+          <p style="margin-top:.8em">Дополнительно Алина занималась <b>оформлением и сборкой презентации</b> проекта, подобрав визуальный стиль, который идеально дополняет уютную атмосферу игры.</p>
+        </div>
+      </div>
+      <div class="sound-items">
+        <div class="sound-item">
+          <div class="icon">🎵</div>
+          <h3>Фоновая музыка</h3>
+          <p>Приятный лаунж-бит для забега</p>
+        </div>
+        <div class="sound-item">
+          <div class="icon">🐱</div>
+          <h3>Прыжок</h3>
+          <p>Короткий звук отскока котика</p>
+        </div>
+        <div class="sound-item">
+          <div class="icon">💥</div>
+          <h3>Столкновение</h3>
+          <p>Сигнал фиксации проигрыша</p>
+        </div>
+        <div class="sound-item">
+          <div class="icon">🏅</div>
+          <h3>Награда</h3>
+          <p>Джингл за открытие достижения</p>
+        </div>
+      </div>
+    </div>
+    <span class="slide-num pixel">9 / 10</span>
+  </section>
+
+  <!-- ========== 10. ФИНАЛ ========== -->
+  <section class="slide finale">
+    <h2 class="pixel" style="justify-content:center"><span class="heart">♥</span> Спасибо за внимание!</h2>
+    <p class="subtitle">Это был проект <b class="pixel">Cat Runner!</b> — играйте, ставьте рекорды и открывайте все 8 достижений ♥</p>
+    <div class="memes">
+      <div>
+        <img class="m1" src="assets/meme_bars.jpg" alt="Мемный барс">
+        <div class="meme-cap">Барс одобряет</div>
+      </div>
+      <div>
+        <img class="m2" src="assets/meme_throne.jpg" alt="Кот на троне">
+        <div class="meme-cap">Финальный босс</div>
+      </div>
+      <div>
+        <img class="m3" src="assets/meme_tiger.jpg" alt="Тигр-батон">
+        <div class="meme-cap">Тигр готов к забегу</div>
+      </div>
+    </div>
+    <p class="pixel" style="margin-top:3vh;font-size:clamp(16px,2vw,26px);color:var(--orange-dark)">Котики ждут вас в игре!</p>
+    <span class="slide-num pixel">10 / 10</span>
+  </section>
+
+</div>
+
+<!-- ========== HUD ========== -->
+<div class="hud">
+  <span class="hint">← → или пробел — навигация · F — полный экран</span>
+  <div class="dots" id="dots"></div>
+  <div class="nav-btns">
+    <button id="prev">◀ Назад</button>
+    <span class="counter" id="counter">1 / 10</span>
+    <button id="next">Далее ▶</button>
+  </div>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dotsBox = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let cur = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.title = 'Слайд ' + (i + 1);
+    d.onclick = () => go(i);
+    dotsBox.appendChild(d);
+  });
+  const dots = [...dotsBox.children];
+
+  function go(i){
+    if (i < 0 || i >= slides.length || i === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.toggle('prev', i > cur);
+    cur = i;
+    slides[cur].classList.add('active');
+    slides[cur].classList.remove('prev');
+    dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+    counter.textContent = (cur + 1) + ' / ' + slides.length;
+    progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+  }
+
+  document.getElementById('next').onclick = () => go(cur + 1);
+  document.getElementById('prev').onclick = () => go(cur - 1);
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+    if (e.key.toLowerCase() === 'f') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }
+  });
+
+  // свайпы на тач-устройствах
+  let x0 = null;
+  addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, {passive:true});
+
+  progress.style.width = (1 / slides.length * 100) + '%';
+</script>
+</body>
+</html>

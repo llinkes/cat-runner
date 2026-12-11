@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f9">
+<meta name="description" content="Cat Runner — браузерный 2D-аркадный бесконечный раннер про рыжего котика. Презентация проекта.">
+<title>Cat Runner — презентация проекта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<main class="deck" id="deck" aria-label="Презентация Cat Runner">
+
+  <!-- ================= 1. ОБЛОЖКА ================= -->
+  <section class="slide cover active" id="slide-1" aria-label="Слайд 1: обложка и команда">
+    <div class="slide-meta cover-meta">
+      <span class="eyebrow">командный проект · веб-игра</span>
+      <span class="slide-index">01 / 10</span>
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <h1><span class="cat">CAT</span><span class="runner">RUNNER</span></h1>
+        <div class="tagline">котик-раннер · браузерная аркада</div>
+        <p class="kicker">Браузерный 2D-аркадный бесконечный раннер в духе Google Chrome Dino.</p>
+        <p class="lead">Рыжий пиксельный котик бежит по дому, перепрыгивает коробки, клубки и птиц — и открывает достижения за каждый шаг. Без установки, прямо в браузере.</p>
+        <div class="chips">
+          <span class="chip hot">HTML · CSS · JavaScript</span>
+          <span class="chip">endless runner</span>
+          <span class="chip lav">8 достижений</span>
+          <span class="chip">localStorage</span>
+        </div>
+      </div>
+
+      <div class="cover-art">
+        <div class="cover-shot">
+          <div class="browser-bar">
+            <span class="browser-dots"><i></i><i></i><i></i></span>
+            <span class="browser-url">cat-runner.game / play</span>
+            <span class="browser-tag">LIVE</span>
+          </div>
+          <img src="assets/scr_game_start.jpg" alt="Стартовый экран игры Cat Runner">
+        </div>
+        <img class="float-cat" src="assets/cat_tabby_2.png" alt="Прыгающий рыжий котик">
+      </div>
+    </div>
+
+    <div class="team">
+      <div class="team-head"><span>Команда из пяти</span><span class="team-line"></span><span>2026</span></div>
+      <div class="team-grid">
+        <div class="person">
+          <span class="person-num">01</span>
+          <div><b>Коршак Анастасия</b><span>веб-дизайнер</span></div>
+        </div>
+        <div class="person">
+          <span class="person-num">02</span>
+          <div><b>Колпакова Варвара</b><span>художник</span></div>
+        </div>
+        <div class="person">
+          <span class="person-num">03</span>
+          <div><b>Захарова Мария</b><span>программист систем</span></div>
+        </div>
+        <div class="person">
+          <span class="person-num">04</span>
+          <div><b>Арабханова Алина</b><span>саунд-дизайнер</span></div>
+        </div>
+        <div class="person">
+          <span class="person-num">05</span>
+          <div><b>Дуди Тессия Нэлл Шельви</b><span>программист ядра</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. ГЕРОЙ И ИНТЕРФЕЙС ================= -->
+  <section class="slide" id="slide-2" aria-label="Слайд 2: герой и интерфейс">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">герой и интерфейс</span><span class="slide-index">02 / 10</span></div>
+      <h2>Знакомьтесь — <span class="accent">Cat Runner</span></h2>
+      <p class="lead">Рыжий табби — главный герой. Он бежит сам, а игроку остаётся вовремя прыгать и пригибаться. Чем дольше забег, тем выше скорость.</p>
+    </div>
+
+    <div class="game-layout">
+      <div class="demo-col">
+        <div class="game-demo" id="gameDemo" tabindex="0" role="button" aria-label="Мини-демо игры: нажмите, чтобы котик прыгнул">
+          <div class="gd-hud"><span>HI 01280</span><span id="gdScore">00042</span></div>
+          <div class="gd-sun"></div>
+          <div class="gd-cloud c1"></div>
+          <div class="gd-cloud c2"></div>
+          <div class="gd-toast" id="gdToast">Достижение: первый прыжок</div>
+          <img class="gd-obs box" src="assets/obstacle_box.png" alt="">
+          <img class="gd-obs yarn" src="assets/yarn.png" alt="">
+          <img class="gd-bird" src="assets/bird.png" alt="">
+          <div class="gd-cat" id="gdCat"><img id="gdCatImg" src="assets/cat_tabby_0.png" alt="Рыжий котик бежит"></div>
+          <div class="gd-ground"></div>
+          <div class="gd-hint">тапни по полю · ↑ / пробел — прыжок</div>
+        </div>
+
+        <div class="demo-controls">
+          <div class="key-hint"><kbd>↑</kbd><kbd>space</kbd> прыжок <span class="dot-sep">·</span> <kbd>↓</kbd> подкат</div>
+          <div class="demo-btns">
+            <button class="mini-btn" id="demoJump" type="button">↑ прыжок</button>
+            <button class="mini-btn" id="demoDuck" type="button">↓ подкат</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="demo-side">
+        <div class="skin-spot">
+          <img src="assets/cat_tabby_4.png" alt="Пиксельный рыжий табби">
+          <h3>Рыжий табби</h3>
+          <p>бег · прыжок · подкат · присед</p>
+        </div>
+        <figure class="side-shot">
+          <img src="assets/scr_game_start.jpg" alt="Стартовый экран Cat Runner">
+          <figcaption>Стартовый экран: кнопка «ИГРАТЬ»</figcaption>
+        </figure>
+        <div class="chips">
+          <span class="chip hot">автобег</span>
+          <span class="chip">ускорение</span>
+          <span class="chip lav">домашние препятствия</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 3. ПРЕДЫСТОРИЯ ================= -->
+  <section class="slide" id="slide-3" aria-label="Слайд 3: предыстория проекта">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">предыстория</span><span class="slide-index">03 / 10</span></div>
+      <h2>От <span class="accent">Dino</span> к котику</h2>
+      <p class="lead">Всё началось с Google Chrome Dino — эталона простой браузерной аркады. Мы взяли понятную механику за основу и сделали свою игру — ближе, теплее и с причиной возвращаться.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <span class="num">1</span>
+        <h3>Сменили героя</h3>
+        <p>Вместо динозаврика — рыжий полосатый пиксельный котик. Нарисовали анимации бега, прыжка, приседания и подката.</p>
+      </article>
+      <article class="step">
+        <span class="num">2</span>
+        <h3>Поменяли мир</h3>
+        <p>Вместо пустыни — домашняя обстановка: коробки, клубки ниток, робот-пылесос. Воздушные препятствия — синие птицы.</p>
+      </article>
+      <article class="step">
+        <span class="num">3</span>
+        <h3>Добавили подкат</h3>
+        <p>У Dino был только прыжок. Мы добавили приседание и подкат, а вместе с ними — воздушные препятствия.</p>
+      </article>
+      <article class="step">
+        <span class="num">4</span>
+        <h3>Честная сложность</h3>
+        <p>Скорость растёт со временем, но плавно: игрок втягивается, а не проигрывает сразу.</p>
+      </article>
+      <article class="step">
+        <span class="num">5</span>
+        <h3>Достижения</h3>
+        <p>Восемь наград на интерактивной доске под игровым полем — то, чего не хватало классическому Dino.</p>
+      </article>
+      <article class="step">
+        <span class="num">6</span>
+        <h3>Сохранили простоту</h3>
+        <p>Любой браузер, ПК и смартфон, без установки и регистрации. Управление — прыжок и подкат.</p>
+      </article>
+    </div>
+
+    <div class="quote-strip">
+      <b>Dino</b><span class="arrow">→</span><b>Cat Runner</b>
+      <span>Не копия, а тёплая интерпретация: тот же ритм, но свой герой и свой мир.</span>
+    </div>
+  </section>
+
+  <!-- ================= 4. ИДЕЯ И ЖАНР ================= -->
+  <section class="slide" id="slide-4" aria-label="Слайд 4: идея и жанр">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">идея проекта</span><span class="slide-index">04 / 10</span></div>
+      <h2>Идея и <span class="accent">жанр</span></h2>
+      <p class="lead">Браузерный 2D-аркадный бесконечный раннер: котик бежит автоматически, скорость постепенно растёт, а игрок реагирует на препятствия.</p>
+    </div>
+
+    <div class="idea-grid">
+      <div class="idea-panel card">
+        <span class="mini-label">жанр проекта</span>
+        <h3 class="genre-title">Endless runner<br><span class="accent">2D · browser</span></h3>
+        <p>Платформа — веб-сайт: игра работает в любом браузере на ПК и смартфонах без установки. Цель — провести котика как можно дальше, побить личный рекорд и собрать все достижения.</p>
+        <ul class="feature-grid">
+          <li>Автоматический бег и плавное ускорение</li>
+          <li>Прыжок: пробел, ↑ или касание экрана</li>
+          <li>Подкат / присед: стрелка вниз</li>
+          <li>Наземные: клубки, коробки, робот-пылесос</li>
+          <li>Воздушные: самолётики, птицы, тапки</li>
+          <li>8 достижений, рекорд и прогресс в localStorage</li>
+        </ul>
+        <div class="chips">
+          <span class="chip hot">endless runner</span>
+          <span class="chip">2D arcade</span>
+          <span class="chip lav">no install</span>
+          <span class="chip">mobile friendly</span>
+        </div>
+      </div>
+
+      <div class="browser source-browser">
+        <div class="browser-bar">
+          <span class="browser-dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">thecode.media / веб-проект</span>
+          <span class="browser-tag">SOURCE</span>
+        </div>
+        <div class="browser-body">
+          <span class="source-label">источник вдохновения</span>
+          <h3>Веб-проект: делаем браузерную игру с динозавриком, как в Chrome</h3>
+          <p class="url">thecode.media</p>
+          <a class="btn" href="https://thecode.media/veb-proekt-delaem-brauzernuyu-igru-s-dinozavrikom-kak-v-chrome/?ysclid=mxhw3rufho917318012" target="_blank" rel="noopener">Открыть статью</a>
+          <p class="source-note">Вдохновение — бесконечный раннер Google Chrome Dino. Та же простота, но новый герой и домашний мир.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. ДОСТИЖЕНИЯ ================= -->
+  <section class="slide" id="slide-5" aria-label="Слайд 5: система достижений">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">ключевая фишка</span><span class="slide-index">05 / 10</span></div>
+      <h2>Система <span class="accent">достижений</span></h2>
+      <p class="lead">Главная фишка проекта — 8 наград на интерактивной доске под игровым полем. Закрытые карточки выглядят как «Секрет», а выполненные становятся цветными.</p>
+    </div>
+
+    <div class="ach-top">
+      <div class="ach-stats">
+        <span class="pill">8 наград</span>
+        <span class="pill">3 категории</span>
+        <span class="pill">localStorage</span>
+      </div>
+      <button class="btn ghost" id="lockToggle" type="button">Показать «секреты»</button>
+    </div>
+
+    <div class="ach-grid" id="achGrid">
+      <article class="ach-card" data-cat="jumps" data-title="Первый прыжок" tabindex="0">
+        <div class="ach-open">
+          <h3>Первый прыжок</h3>
+          <p>Прыгнуть 1 раз</p>
+          <span class="ach-cat">прыжки</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+      <article class="ach-card" data-cat="score" data-title="Сотня!" tabindex="0">
+        <div class="ach-open">
+          <h3>Сотня!</h3>
+          <p>Набрать 100 очков</p>
+          <span class="ach-cat">очки</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+      <article class="ach-card" data-cat="jumps" data-title="Попрыгунчик" tabindex="0">
+        <div class="ach-open">
+          <h3>Попрыгунчик</h3>
+          <p>Прыгнуть 15 раз</p>
+          <span class="ach-cat">прыжки</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+      <article class="ach-card" data-cat="score" data-title="Шустрый котик" tabindex="0">
+        <div class="ach-open">
+          <h3>Шустрый котик</h3>
+          <p>Набрать 300 очков</p>
+          <span class="ach-cat">очки</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+      <article class="ach-card" data-cat="jumps" data-title="Кот-акробат" tabindex="0">
+        <div class="ach-open">
+          <h3>Кот-акробат</h3>
+          <p>Прыгнуть 40 раз</p>
+          <span class="ach-cat">прыжки</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+      <article class="ach-card" data-cat="score" data-title="Марафонец" tabindex="0">
+        <div class="ach-open">
+          <h3>Марафонец</h3>
+          <p>Набрать 600 очков</p>
+          <span class="ach-cat">очки</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+      <article class="ach-card" data-cat="games" data-title="Упрямый котик" tabindex="0">
+        <div class="ach-open">
+          <h3>Упрямый котик</h3>
+          <p>Сыграть 5 раз</p>
+          <span class="ach-cat">упорство</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+      <article class="ach-card" data-cat="score" data-title="Легенда крыш" tabindex="0">
+        <div class="ach-open">
+          <h3>Легенда крыш</h3>
+          <p>Набрать 1000 очков</p>
+          <span class="ach-cat">очки</span>
+        </div>
+        <div class="ach-locked"><span class="secret-mark">Секрет</span></div>
+      </article>
+    </div>
+
+    <div class="ach-notes">
+      <div class="note"><div><b>Закрытая карточка</b><span>Показывает только слово «Секрет»</span></div></div>
+      <div class="note"><div><b>Момент награды</b><span>Появляется уведомление, карточка становится цветной</span></div></div>
+      <div class="note"><div><b>Память браузера</b><span>Рекорд, прогресс и число игр — в localStorage</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= 6. СКИНЫ ================= -->
+  <section class="slide" id="slide-6" aria-label="Слайд 6: скины и инструменты художника">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">художник и ассеты</span><span class="slide-index">06 / 10</span></div>
+      <h2>Скины: от мема <span class="accent">до пикселя</span></h2>
+      <p class="lead">Мы не просто нарисовали котов — взяли за основу интернет-мемы и сделали узнаваемых пиксельных персонажей. Для каждого скина создан полный набор анимаций: бег, прыжок, подкат и присед.</p>
+    </div>
+
+    <div class="skins-grid">
+      <article class="skin-card">
+        <div class="skin-thumb"><img src="assets/meme_bars.jpg" alt="Референс: милый снежный барс"></div>
+        <div class="skin-arrow">→</div>
+        <div class="skin-thumb pixel"><img src="assets/cat_bars_0.png" alt="Пиксельный скин снежного барса"></div>
+        <div class="skin-info">
+          <h3>Снежный барс</h3>
+          <p>Милый хищник: пятнистый светлый котик с аккуратными анимациями.</p>
+          <span class="tag">референс → скин</span>
+        </div>
+      </article>
+
+      <article class="skin-card">
+        <div class="skin-thumb"><img src="assets/meme_throne.jpg" alt="Референс: белый котёнок с бантом на троне"></div>
+        <div class="skin-arrow">→</div>
+        <div class="skin-thumb pixel"><img src="assets/cat_mimi_0.png" alt="Пиксельный скин белого котика с бантом"></div>
+        <div class="skin-info">
+          <h3>Белый котик с бантом</h3>
+          <p>Королевский: белый полосатый котик с ярким розовым бантом.</p>
+          <span class="tag">мем → скин</span>
+        </div>
+      </article>
+
+      <article class="skin-card">
+        <div class="skin-thumb"><img src="assets/meme_tiger.jpg" alt="Референс: мем Тигр-подушка"></div>
+        <div class="skin-arrow">→</div>
+        <div class="skin-thumb pixel"><img src="assets/cat_tabby_0.png" alt="Пиксельный скин тигрёнка"></div>
+        <div class="skin-info">
+          <h3>Тигр-подушка</h3>
+          <p>Мемный: оранжевый полосатый тигрёнок с удивлённым взглядом.</p>
+          <span class="tag">мем → скин</span>
+        </div>
+      </article>
+
+      <article class="skin-card hero-skin">
+        <div class="skin-thumb pixel"><img src="assets/cat_tabby_2.png" alt="Пиксельный рыжий котик — главный герой"></div>
+        <div class="skin-info">
+          <h3>Рыжий табби</h3>
+          <p>Главный герой игры: рыжий полосатый котик, с которого начался Cat Runner.</p>
+          <span class="tag">герой игры</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="asset-row">
+      <figure class="process-card">
+        <div class="browser-bar">
+          <span class="browser-dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">pixilart.com / cat-runner</span>
+          <span class="browser-tag">PIXILART</span>
+        </div>
+        <img src="assets/scr_pixilart.jpg" alt="Процесс рисования котиков в Pixilart">
+        <figcaption>Покадровая анимация в Pixilart</figcaption>
+      </figure>
+
+      <div class="tool-card">
+        <h3>Pixilart</h3>
+        <p>Рисование пиксель-арта и создание покадровой анимации персонажей.</p>
+        <h3 class="tool-second">Photopea</h3>
+        <p>Постобработка: размеры, обрезка и подготовка прозрачных фонов.</p>
+      </div>
+
+      <div class="rules-card">
+        <h3>Правила для художника</h3>
+        <div class="rule-chips">
+          <span>.png + прозрачность</span>
+          <span>Telegram «как файл»</span>
+          <span>латиница без пробелов</span>
+        </div>
+        <p class="rule-note">Строгие размеры и имена файлов:</p>
+        <div class="sizes">
+          <code>cat_run_1/2 · 64×64</code>
+          <code>cat_jump · 64×64</code>
+          <code>cat_duck · 64×32</code>
+          <code>obstacle_1/2 · 40×40 / 50×50</code>
+          <code>bird · 48×36</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. ВЕБ-ДИЗАЙН ================= -->
+  <section class="slide" id="slide-7" aria-label="Слайд 7: веб-дизайн и UI">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">веб-дизайн и UI</span><span class="slide-index">07 / 10</span></div>
+      <h2>Веб-дизайн и <span class="accent">UI</span></h2>
+      <p class="lead">Пиксельная эстетика Dino, тёплая палитра и уют дома. Макет полностью проработан в Figma и свёрстан на HTML и CSS.</p>
+    </div>
+
+    <div class="design-grid">
+      <figure class="shot">
+        <div class="browser-bar">
+          <span class="browser-dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">figma.com / cat-runner</span>
+          <span class="browser-tag">FIGMA</span>
+        </div>
+        <img src="assets/scr_figma.jpg" alt="Макет Cat Runner в Figma">
+        <figcaption>Макет: стартовый экран, игровое поле и доска достижений</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="browser-bar">
+          <span class="browser-dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">cat-runner.game / play</span>
+          <span class="browser-tag">LIVE</span>
+        </div>
+        <img src="assets/scr_game_select.jpg" alt="Готовая игра Cat Runner в браузере">
+        <figcaption>Готовая игра в браузере — точное повторение макета</figcaption>
+      </figure>
+    </div>
+
+    <div class="design-bottom">
+      <div class="points">
+        <div class="point"><h3>Визуальная база</h3><p>Пиксельный стиль Google Dino: ностальгия и узнаваемость.</p></div>
+        <div class="point"><h3>Палитра</h3><p>Тёплые пастельные оттенки: бежевый, персиковый, коричневый — уют и домашнее тепло.</p></div>
+        <div class="point"><h3>Типографика</h3><p>Пиксельный шрифт заголовков и читаемый текст интерфейса.</p></div>
+        <div class="point"><h3>Реализация</h3><p>Все элементы свёрстаны на HTML и CSS — от игрового поля до доски достижений.</p></div>
+      </div>
+
+      <div class="palette-card">
+        <h3>Палитра игры</h3>
+        <div class="palette">
+          <span class="swatch" style="background:#fdf3e3">#FDF3E3</span>
+          <span class="swatch" style="background:#f9e0c8">#F9E0C8</span>
+          <span class="swatch" style="background:#e8873a">#E8873A</span>
+          <span class="swatch" style="background:#e78fb3">#E78FB3</span>
+          <span class="swatch dark" style="background:#4a2f23">#4A2F23</span>
+        </div>
+        <div class="figma-badge">Figma → HTML / CSS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. ЯДРО ================= -->
+  <section class="slide" id="slide-8" aria-label="Слайд 8: программирование ядра игры">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">программирование ядра</span><span class="slide-index">08 / 10</span></div>
+      <h2>Программирование <span class="accent">ядра</span></h2>
+      <p class="lead">Ядро отвечает за то, чтобы котик бежал плавно, препятствия появлялись честно, а столкновения фиксировались точно.</p>
+    </div>
+
+    <div class="core-top">
+      <div class="runner-strip">
+        <span class="rs-label">game loop · requestAnimationFrame</span>
+        <span class="rs-fps">60 FPS</span>
+        <img class="rs-bird" src="assets/bird.png" alt="">
+        <img class="rs-box" src="assets/obstacle_box.png" alt="">
+        <div class="rs-cat"><img data-runner="assets/cat_tabby_0.png|assets/cat_tabby_1.png" src="assets/cat_tabby_0.png" alt="Бегущий котик"></div>
+        <div class="rs-floor"></div>
+      </div>
+
+      <pre class="code-card"><span class="c">// бесконечный игровой цикл</span>
+<span class="k">function</span> <span class="f">loop</span>(now) {
+  <span class="k">const</span> dt = now - last;
+  update(dt);
+  spawnObstacles(dt);
+  checkCollisions();
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+<span class="c">// сигналы в систему достижений</span>
+GameStats.<span class="f">onJump</span>();
+GameStats.<span class="f">onGameOver</span>();</pre>
+    </div>
+
+    <div class="core-grid">
+      <div class="core-card"><h3>Игровой цикл</h3><p>requestAnimationFrame: плавность картинки и равномерное движение всех объектов.</p></div>
+      <div class="core-card"><h3>Физика и гравитация</h3><p>Прыжок и приземление, присед с изменением хитбокса.</p></div>
+      <div class="core-card"><h3>Генерация препятствий</h3><p>Случайный спавн коробок, клубков и птиц. Тайминги без непроходимых ситуаций.</p></div>
+      <div class="core-card"><h3>Коллизии</h3><p>Пересечение прямоугольных хитбоксов: касание фиксирует проигрыш.</p></div>
+      <div class="core-card"><h3>Ускорение</h3><p>Скорость фона и препятствий плавно растёт с очками.</p></div>
+      <div class="core-card"><h3>Связь с достижениями</h3><p>Сигналы onJump / onGameOver в GameStats разблокируют награды.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 9. ЗВУК И СБОРКА ================= -->
+  <section class="slide" id="slide-9" aria-label="Слайд 9: звуковой дизайн и сборка презентации">
+    <div class="slide-head">
+      <div class="slide-meta"><span class="eyebrow">звук и сборка</span><span class="slide-index">09 / 10</span></div>
+      <h2>Звуковой дизайн и <span class="accent">сборка</span></h2>
+      <p class="lead">Отдельный человек отвечал за звук: прыжки, подкаты, столкновения и награды должны звучать так же тепло, как выглядит игра.</p>
+    </div>
+
+    <div class="sound-grid">
+      <div class="sound-person">
+        <span class="mini-label">саунд-дизайнер</span>
+        <h3>Арабханова Алина</h3>
+        <p>Автор звукового оформления Cat Runner. Подобрала и подготовила эффекты для прыжка, приземления, подката, столкновения и разблокировки достижений.</p>
+        <div class="chips">
+          <span class="chip hot">Audio</span>
+          <span class="chip">SFX</span>
+          <span class="chip lav">атмосфера</span>
+        </div>
+      </div>
+
+      <div class="sound-cards">
+        <div class="sound-card">
+          <div class="sound-head"><b>Прыжок</b></div>
+          <p>Короткий лёгкий «поп» — мгновенная обратная связь на действие.</p>
+        </div>
+        <div class="sound-card">
+          <div class="sound-head"><b>Подкат</b></div>
+          <p>Шелест и скольжение по полу: мягко, но отчётливо.</p>
+        </div>
+        <div class="sound-card">
+          <div class="sound-head"><b>Столкновение</b></div>
+          <p>Финал забега: понятный звук, чтобы проигрыш не был обидным.</p>
+        </div>
+        <div class="sound-card">
+          <div class="sound-head"><b>Достижение</b></div>
+          <p>Радостный аккорд в момент, когда открывается награда.</p>
+        </div>
+        <div class="sound-card wide">
+          <div class="sound-head"><b>Сборка презентации</b></div>
+          <p>Материалы команды собраны в одну историю: от предыстории и идеи — к скинам, коду, звуку и финалу. Презентация работает в браузере на ПК и телефоне.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10. ФИНАЛ ================= -->
+  <section class="slide centered finale" id="slide-10" aria-label="Слайд 10: спасибо за внимание">
+    <span class="eyebrow">спасибо за внимание</span>
+    <h2>Спасибо, что <span class="accent">добежали</span> до финала!</h2>
+    <p class="lead">Cat Runner — это маленькая браузерная игра с большим сердцем: рыжий котик, честная сложность, восемь достижений и уютный домашний мир. Спасибо за внимание — и до встречи на крышах!</p>
+
+    <div class="cat-lineup">
+      <figure>
+        <img src="assets/cat_bars_0.png" alt="Пиксельный снежный барс">
+        <figcaption>Снежный барс</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cat_mimi_0.png" alt="Пиксельный белый котик с бантом">
+        <figcaption>Белый котик</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cat_tabby_0.png" alt="Пиксельный рыжий табби — главный герой">
+        <figcaption>Рыжий табби</figcaption>
+      </figure>
+    </div>
+
+    <div class="finale-actions">
+      <a class="btn" href="#slide-1">В начало</a>
+    </div>
+    <p class="finale-foot">Cat Runner · командный проект · 2026</p>
+  </section>
+
+</main>
+
+<!-- ================= HUD ================= -->
+<div class="hint-hud" aria-hidden="true">
+  <kbd>←</kbd> <kbd>→</kbd> слайды · <kbd>F</kbd> полный экран · <kbd>Home</kbd> начало
+</div>
+
+<nav class="hud" aria-label="Навигация по презентации">
+  <button class="nav-btn" id="prevBtn" type="button" aria-label="Предыдущий слайд">←</button>
+  <div class="dots" id="dots" role="tablist" aria-label="Слайды"></div>
+  <span class="counter" id="counter" aria-live="polite">01 / 10</span>
+  <span class="hud-divider" aria-hidden="true"></span>
+  <button class="nav-btn ghost" id="fsBtn" type="button" aria-label="Полный экран">F</button>
+  <button class="nav-btn" id="nextBtn" type="button" aria-label="Следующий слайд">→</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div><b id="toastTitle">Достижение!</b><span id="toastText">Первый прыжок</span></div>
+</div>
+
+<script src="presentation.js"></script>
+
+</body>
+</html>
+
